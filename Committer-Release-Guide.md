@@ -1,4 +1,3 @@
-
 <!--
 
     Licensed to the Apache Software Foundation (ASF) under one
@@ -91,36 +90,10 @@ git tag -v v3.X.0-candidate-1
 ## Build and inspect the artifacts
 
 ```shell
-mvn clean install -DskipTests
+cmake . 
+make
+make install
 ```
-
-After the build, there will be 4 generated artifacts:
-
-* `distribution/server/target/apache-pulsar-2.X.0-bin.tar.gz`
-* `target/apache-pulsar-2.X.0-src.tar.gz`
-* `distribution/offloaders/target/apache-pulsar-offloaders-2.X.0-bin.tar.gz`
-* directory `distribution/io/target/apache-pulsar-io-connectors-2.x.0-bin` contains all io connect nars
-
-Inspect the artifacts:
-* Check that the `LICENSE` and `NOTICE` files cover all included jars for the -bin package)
-    - Use script to cross-validate `LICENSE` file with included jars:
-       ```
-       src/check-binary-license distribution/server/target/apache-pulsar-2.x.0-bin.tar.gz
-       ```
-* Unpack src package: `target/apache-pulsar-2.X.0-src.tar.gz`
-    - Run Apache RAT to verify the license headers in the `src` package:
-       ```shell
-       cd apache-pulsar-2.X.0
-       mvn apache-rat:check
-       ```
-* Unpack bin package: `distribution/server/target/apache-pulsar-2.X.0-bin.tar.gz`, Check that the standalone Pulsar service starts correctly:
- ```shell
- cd apache-pulsar-2.X.0
- cp -r ../../../io/target/apache-pulsar-io-connectors-2.X.0-bin connectors
- bin/pulsar standalone
- ```
-
-* Use instructions in [Release-Candidate-Validation](https://github.com/apache/pulsar/blob/master/wiki/release/release-candidate-validation.md) to do some sanity checks on the produced binary distributions.
 
 ### Push both the branch and the tag to Github repo
 
