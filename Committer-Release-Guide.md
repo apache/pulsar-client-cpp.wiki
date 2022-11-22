@@ -51,11 +51,11 @@ keep using the old `branch-3.3`.
 
 In these instructions, I'm referring to a fictitious release `3.X.0`. Change the release version in the examples accordingly with the real version.
 
-It will also be assumed to have a Git remote repository named `apache` for the official repo `git@github.com:apache/pulsar.git`.
+It will also be assumed to have a Git remote repository named `apache` for the official repo `git@github.com:apache/pulsar-client-cpp.git`.
 
 
 ```shell
-cd pulsar-clientcpp
+cd pulsar-client-cpp
 git checkout -b branch-3.X apache/main
 ```
 
