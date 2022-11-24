@@ -126,7 +126,7 @@ default-key <key fingerprint>
 where `<key fingerprint>` should be replaced with the private key fingerprint for the `user@apache.org` key. The key fingerprint can be found in `gpg -K` output.
 
 ```shell
-svn co https://dist.apache.org/repos/dist/dev/pulsar pulsar-dist-dev
+svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/ pulsar-dist-dev
 cd pulsar-dist-dev
 
 # '-candidate-1' needs to be incremented in case of multiple iterations in getting
@@ -137,7 +137,7 @@ cd pulsar-3.X.0-candidate-1
 $PULSAR_PATH/build-support/stage-release.sh . $WORKFLOW_ID
 
 svn add *
-svn ci -m 'Staging artifacts and signature for Pulsar release 2.X.0'
+svn ci -m 'Staging artifacts and signature for Pulsar Client C++ release 3.X.0'
 ```
 
 ## Run the vote
@@ -160,7 +160,7 @@ Note that we are voting upon the source (tag), binaries are provided for
 convenience.
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp-3.X.0-candidate-1/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-3.X.0-candidate-1/
 
 SHA-512 checksums:
 f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-client-cpp-3.x.0-src.tar.gz
