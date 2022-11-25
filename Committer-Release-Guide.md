@@ -134,6 +134,8 @@ cd pulsar-dist-dev
 svn mkdir pulsar-client-cpp-3.X.0-candidate-1
 
 cd pulsar-3.X.0-candidate-1
+# Generate token from here: https://github.com/settings/tokens
+export GITHUB_TOKEN=${Your GitHub token} 
 $PULSAR_PATH/build-support/stage-release.sh . $WORKFLOW_ID
 
 svn add *
