@@ -221,6 +221,22 @@ svn move -m "Release Apache Pulsar Client C++ 3.X.Y" https://dist.apache.org/rep
 
 Release a new version of libpulsar for Homebrew, You can follow the example [here](https://github.com/Homebrew/homebrew-core/pull/53514).
 
+## Generate C++ Client docs
+
+To generate C++ client docs, run the following script from the [`apache/pulsar-site`](https://github.com/apache/pulsar-site) main branch:
+
+```sh
+cd pulsar-site
+git checkout -b gen-cpp-apidoc
+cd tools/pytools
+poetry install
+poetry run bin/cpp-apidoc-generator.py 3.X.Y 
+```
+
+Read [pytool's README](https://github.com/apache/pulsar-site/blob/main/tools/pytools/README.md) for more information.
+
+Once the docs are generated, you can add them and submit them in a PR. The expected doc output is `site2/website/static/api/cpp`.
+
 ## Write release notes
 
 Add release notes to the Github release page (https://github.com/apache/pulsar-client-cpp/releases)
