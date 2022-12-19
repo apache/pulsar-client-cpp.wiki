@@ -38,7 +38,7 @@ For PRs that are still open, you can choose to delay them to the next release or
 
 ## Requirements
 
-If you haven't already done it, [create and publish the GPG key](https://github.com/apache/pulsar/blob/master/wiki/release/create-gpg-keys.md) to sign the release artifacts.
+If you haven't already done it, [create and publish the GPG key](https://pulsar.apache.org/contribute/create-gpg-keys/) to sign the release artifacts.
 
 ## Create the release branch
 
