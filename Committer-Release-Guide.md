@@ -211,8 +211,9 @@ git push apache v3.X.0
 
 Promote the artifacts on the release location(repo https://dist.apache.org/repos/dist/release limited to PMC, You may need a PMC member's help if you are not one):
 ```shell
-svn move -m "Release Apache Pulsar Client C++ 3.X.Y" https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp-3.X.0-candidate-1 \
-         https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-cpp-3.X.0
+svn move -m "Release Apache Pulsar Client C++ 3.X.Y" \
+    https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-3.X.0-candidate-1 \
+    https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-cpp-3.X.0
 ```
 
 ## Publish Homebrew libpulsar package
