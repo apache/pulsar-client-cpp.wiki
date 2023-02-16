@@ -224,6 +224,8 @@ Release a new version of libpulsar for Homebrew, You can follow the example [her
 
 ## Generate C++ Client docs
 
+> **NOTE**: This step is for major releases only.
+
 To generate C++ client docs, run the following script from the [`apache/pulsar-site`](https://github.com/apache/pulsar-site) main branch:
 
 ```sh
@@ -236,7 +238,7 @@ poetry run bin/cpp-apidoc-generator.py 3.X.Y
 
 Read [pytool's README](https://github.com/apache/pulsar-site/blob/main/tools/pytools/README.md) for more information.
 
-Once the docs are generated, you can add them and submit them in a PR. The expected doc output is `site2/website/static/api/cpp`.
+Once the docs are generated, you can add them and submit them in a PR. The expected doc output is `static/api/cpp`.
 
 ## Write release notes
 
