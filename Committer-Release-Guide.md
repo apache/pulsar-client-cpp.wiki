@@ -244,6 +244,15 @@ Once the docs are generated, you can add them and submit them in a PR. The expec
 
 Add release notes to the Github release page (https://github.com/apache/pulsar-client-cpp/releases)
 
+You can click the **Generate release notes** button to generate the release notes automatically. For minor releases, you can run the following command to generate the content of the "What's Changed" section:
+
+```bash
+gh pr list -L 200 --search "is:pr is:closed label:release/3.X.Y" \
+ --json title,url,author \
+ | jq '.[] | "* \(.title) by @\(.author.login) in \(.url)"' \
+ | sed 's/^"\(.*\)"$/\1/'
+```
+
 ## Announce the release
 
 Once the release artifacts are available in the Apache Mirrors and the website is updated,
