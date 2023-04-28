@@ -165,14 +165,14 @@ Source and binary files:
 https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-3.X.0-candidate-1/
 
 SHA-512 checksums:
-f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-client-cpp-3.x.0-src.tar.gz
+f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-client-cpp-3.x.0.tar.gz
 
 The tag to be voted upon:
 v3.X.0-candidate-1 (21f4a4cffefaa9391b79d79a7849da9c539af834)
 https://github.com/apache/pulsar-client-cpp/releases/tag/v3.X.0-candidate-1
 
 Pulsar's KEYS file containing PGP keys you use to sign the release:
-https://dist.apache.org/repos/dist/dev/pulsar/KEYS
+https://downloads.apache.org/pulsar/KEYS
 
 Please download the source package, and follow the README to compile and test.
 ```
