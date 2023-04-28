@@ -28,7 +28,7 @@ This page contains instructions for Pulsar committers on how to perform a releas
 
 Open a discussion in dev@apache.org to notify others that you volunteer to be the release manager of a specific release. If there are no disagreements, you can start the release process.
 
-For major releases, you should create a new branch named `branch-3.X.0` once all PRs with the 3.X.0 milestone are merged. If some PRs with the 3.X.0 milestone are still working in progress and might take much time to complete, you can move them to the next milestone if they are not important. In this case, you'd better notify the author in the PR.
+For major releases, you should create a new branch named `branch-3.X` once all PRs with the 3.X.0 milestone are merged. If some PRs with the 3.X.0 milestone are still working in progress and might take much time to complete, you can move them to the next milestone if they are not important. In this case, you'd better notify the author in the PR.
 
 For minor releases, if there are no disagreements, you should cherry-pick all merged PRs with the `release/X.Y.Z` labels into `branch-X.Y`. After these PRs are cherry-picked, you should add the `cherry-picked/branch-X.Y` labels.
 
