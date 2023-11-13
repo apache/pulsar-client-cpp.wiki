@@ -175,6 +175,8 @@ Pulsar's KEYS file containing PGP keys you use to sign the release:
 https://downloads.apache.org/pulsar/KEYS
 
 Please download the source package, and follow the README to compile and test.
+
+Note: If you're going to run the unit tests locally, please make sure the proxy is disabled.
 ```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members
