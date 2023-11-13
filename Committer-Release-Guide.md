@@ -280,11 +280,13 @@ guaranteed at-least-once delivery of messages, automatic cursor management for
 subscribers, and cross-datacenter replication.
 
 For Pulsar release details and downloads, visit:
-
 https://pulsar.apache.org/download
 
 Release Notes are at:
 https://pulsar.apache.org/release-notes/client-cpp
+
+API documents are at:
+https://pulsar.apache.org/api/cpp/3.X.x/index.html
 
 We would like to thank the contributors that made the release possible.
 
