@@ -174,14 +174,16 @@ https://github.com/apache/pulsar-client-cpp/releases/tag/v3.X.0-candidate-1
 Pulsar's KEYS file containing PGP keys you use to sign the release:
 https://downloads.apache.org/pulsar/KEYS
 
-Please download the source package, and follow the README to compile and test.
+Please download the source package, and follow
+https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release-in-your-local-env
+to compile and test.
 
 Note: If you're going to run the unit tests locally, please make sure the proxy is disabled.
-```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members
 will be considered binding, while anyone else is encouraged to verify the release and
 vote as well.
+```
 
 If the release is approved here, you can then proceed to the next step. Otherwise, you should repeat the previous steps and prepare another candidate release to vote.
 
