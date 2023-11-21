@@ -3,14 +3,17 @@
 Generally, the release candidate for version X.Y.Z has the following artifacts:
 
 ```
-apache-pulsar-client-cpp-X.Y.Z.tar.gz          -- The source code
-apk-arm64/aarch64/*.apk                        -- The Alpine Linux packages for arm64 architecture
-apk-x86_64/x86_64/*.apk                        -- The Alpine Linux packages for x86_64 architecture
-deb-arm64/*.deb                                -- The Debian packages for arm64 architecture
-deb-x86_64/*.deb                               -- The Debian packages for x86_64 architecture
-x64-windows-static.tar.gz                      -- The Windows x64 artifacts
-x86-windows-static.tar.gz                      -- The Windows x86 artifacts
-macos-arm64.zip                                -- The macOS
+apache-pulsar-client-cpp-X.Y.Z.tar.gz  -- The source code
+apk-arm64/aarch64/*.apk                -- The Alpine Linux packages for arm64 architecture
+apk-x86_64/x86_64/*.apk                -- The Alpine Linux packages for x86_64 architecture
+deb-arm64/*.deb                        -- The Debian packages for arm64 architecture
+deb-x86_64/*.deb                       -- The Debian packages for x86_64 architecture
+rpm-arm64/aarch64/*.rpm                -- The RPM packages for arm64 architecture
+rpm-x86_64/x86_64/*.rpm                -- The RPM packages for x86_64 architecture
+x64-windows-static.tar.gz              -- The Windows x64 artifacts
+x86-windows-static.tar.gz              -- The Windows x86 artifacts
+macos-arm64.zip                        -- The macOS artifacts for arm64 architecture (since 3.4.1)
+macos-x86_64.zip                       -- The macOS artifacts for x86_64 architecture (since 3.4.1)
 ```
 
 ## How to build from source
