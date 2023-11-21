@@ -179,11 +179,11 @@ https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release-in
 to compile and test.
 
 Note: If you're going to run the unit tests locally, please make sure the proxy is disabled.
+```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members
 will be considered binding, while anyone else is encouraged to verify the release and
 vote as well.
-```
 
 If the release is approved here, you can then proceed to the next step. Otherwise, you should repeat the previous steps and prepare another candidate release to vote.
 
