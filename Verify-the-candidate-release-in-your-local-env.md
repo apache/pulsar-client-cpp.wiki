@@ -133,6 +133,6 @@ Example: https://github.com/shibd/pulsar-client-node/pull/36
 
 You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
 
-### Behavior Changes
+### Breaking Changes
 
 If there are some tests failed and you think the change does not make sense, feel free left your concern in the VOTE email. For example, changing the error code from `ConnectError` to `AuthenticationError` when client does not configure authentication correctly is might be acceptable.
