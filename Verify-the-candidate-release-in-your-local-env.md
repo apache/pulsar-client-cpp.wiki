@@ -114,3 +114,25 @@ int main() {
 ```
 
 You can also test your own code example.
+
+## Verify the 3rd party projects that depend on Pulsar C++ client
+
+### Pulsar Python client
+
+Example: https://github.com/apache/pulsar-client-python/pull/164
+
+You need to modify:
+1. `build-support/dep-url.sh`, which specifies where to download the source code of the C++ client.
+2. `dependencies.yaml`, which specifies the version.
+
+Then you can open a PR (in your own fork), which will run the unit tests and build the Python wheels.
+
+### Pulsar Node.js client
+
+Example: https://github.com/shibd/pulsar-client-node/pull/36
+
+You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
+
+### Behavior Changes
+
+If there are some tests failed and you think the change does not make sense, feel free left your concern in the VOTE email. For example, changing the error code from `ConnectError` to `AuthenticationError` when client does not configure authentication correctly is might be acceptable.
