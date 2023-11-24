@@ -48,7 +48,7 @@ lib/*.a             -- static libraries
 lib/*.dylib         -- dynamic library
 ```
 
-Given a code example named `main.cc`, you can build the application in two ways.
+Given a [code example](https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release-in-your-local-env#code-example) named `main.cc`, you can build the application in two ways.
 
 1. Link to the static library:
 
