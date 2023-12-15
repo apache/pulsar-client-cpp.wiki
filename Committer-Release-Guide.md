@@ -255,11 +255,15 @@ You can click the **Generate release notes** button to generate the release note
 For minor releases, you can run the following command to generate the content of the "What's Changed" section:
 
 ```bash
-gh pr list -L 200 --search "is:pr is:closed milestone:3.X.Y" \
+gh pr list -L 200 --search "is:pr is:closed label:release/3.X.Y" \
  --json title,url,author \
  | jq '.[] | "* \(.title) by @\(.author.login) in \(.url)"' \
  | sed 's/^"\(.*\)"$/\1/'
 ```
+
+> **Note**:
+>
+> Use the `release/3.X.Y` label instead of `milestone:3.X.Y` for minor releases
 
 You should also submit the release notes via a PR to the [pulsar-site](https://github.com/apache/pulsar-site) repo. For example, https://github.com/apache/pulsar-site/pull/419
 
