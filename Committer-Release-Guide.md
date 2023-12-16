@@ -286,7 +286,7 @@ guaranteed at-least-once delivery of messages, automatic cursor management for
 subscribers, and cross-datacenter replication.
 
 For Pulsar release details and downloads, visit:
-https://pulsar.apache.org/download
+https://pulsar.apache.org/download/#pulsar-c-client
 
 Release Notes are at:
 https://pulsar.apache.org/release-notes/client-cpp
