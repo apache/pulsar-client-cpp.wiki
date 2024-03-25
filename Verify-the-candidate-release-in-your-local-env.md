@@ -77,7 +77,20 @@ Then you can run the binary `./a.out`.
 
 See https://github.com/apache/pulsar-client-cpp#tests
 
-There are also some individual tests, see https://github.com/apache/pulsar-client-cpp/blob/main/run-unit-tests.sh for more details.
+There are also some individual tests, see https://github.com/apache/pulsar-client-cpp/blob/main/run-unit-tests.sh for more details. For example,
+
+```bash
+./pulsar-test-service-start.sh
+# This variable is the cmake build directory and will be used in run-unit-tests.sh later
+export CMAKE_BUILD_DIRECTORY=build
+cmake -B $CMAKE_BUILD_DIRECTORY -DINTEGRATE_VCPKG=ON -DBUILD_TESTS=ON -DBUILD_PERF_TOOLS=OFF
+cmake --build $CMAKE_BUILD_DIRECTORY -j8
+# It's important to disable the HTTPS proxy before testing. However, since there is a test that
+# tries to access google.com, if your network environment cannot access Google, ignore that test
+# by adding the --gtest_filter='-AuthPluginTest.testOauth2Failure' option to ./pulsar-tests in run-unit-tests.sh
+export https_proxy=
+./run-unit-tests.sh
+```
 
 ## Code example
 
@@ -117,7 +130,15 @@ You can also test your own code example.
 
 ## Verify the 3rd party projects that depend on Pulsar C++ client
 
-### Pulsar Python client
+You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
+
+The release manager should be responsible to open PRs in https://github.com/apache/pulsar-client-python and https://github.com/apache/pulsar-client-node to verify the tests will still pass in CI after upgrading the depended C++ client to the candidate release.
+
+If some tests failed, please clarify the reason to ensure changes are reasonable but not simply regressions.
+
+For those who verified the candidate release, they should verify that unit tests could pass in their local environments.
+
+### Verify Pulsar Python client
 
 Example: https://github.com/apache/pulsar-client-python/pull/164
 
@@ -127,11 +148,9 @@ You need to modify:
 
 Then you can open a PR (in your own fork), which will run the unit tests and build the Python wheels.
 
-### Pulsar Node.js client
+### Verify Pulsar Node.js client
 
 Example: https://github.com/shibd/pulsar-client-node/pull/36
-
-You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
 
 ### Breaking Changes
 
