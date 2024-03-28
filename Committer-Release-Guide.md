@@ -89,11 +89,9 @@ git tag -v v3.X.0-candidate-1
 
 ## Build and inspect the artifacts
 
-```shell
-cmake . 
-make
-make install
-```
+Follow the README to build the library locally.
+
+You also need to open PRs in pulsar-client-python and pulsar-client-node, see https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release-in-your-local-env#verify-the-3rd-party-projects-that-depend-on-pulsar-c-client
 
 ### Push both the branch and the tag to Github repo
 
