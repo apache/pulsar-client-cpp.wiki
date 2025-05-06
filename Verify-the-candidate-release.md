@@ -1,5 +1,80 @@
 # Verify the candidate release
 
+## Verify Checksum and signatures
+
+You can use the following script to verify the checksum and signatures (before that, modify the `VERSION` and `RC_SUFFIX` variables):
+
+```bash
+#!/bin/bash
+set -e
+cd `dirname $0`
+
+# TODO: modify the following two variables
+VERSION=3.7.1
+RC_SUFFIX="-candidate-2"
+BASE_URL=https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-$VERSION$RC_SUFFIX
+
+curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz
+curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz.asc
+curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz.sha512
+
+set -x
+gpg --verify apache-pulsar-client-cpp-$VERSION.tar.gz.asc
+shasum -a 512 apache-pulsar-client-cpp-$VERSION.tar.gz | awk '{print $1}'
+cat ./apache-pulsar-client-cpp-$VERSION.tar.gz.sha512
+```
+
+## Built from source
+
+Since the source code does not have the vcpkg git submodule, you need to install vcpkg manually if it does not exist. For example, install vcpkg in `/tmp` directory:
+
+```bash
+cd /tmp
+git clone https://github.com/microsoft/vcpkg.git
+./vcpkg/bootstrap-vcpkg.sh
+```
+
+Then, navigate into the source code directory and run the following commands:
+
+```bash
+cmake -B build \
+    -DCMAKE_TOOLCHAIN_FILE=/tmp/vcpkg/scripts/buildsystems/vcpkg.cmake \
+    -DINTEGRATE_VCPKG=ON
+cmake --build build -j8
+```
+
+See more details in https://github.com/apache/pulsar-client-cpp?tab=readme-ov-file#how-to-build-from-source
+
+## Verify the 3rd party projects that depend on Pulsar C++ client
+
+You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
+
+The release manager should be responsible to open PRs in https://github.com/apache/pulsar-client-python and https://github.com/apache/pulsar-client-node to verify the tests will still pass in CI after upgrading the depended C++ client to the candidate release.
+
+If some tests failed, please clarify the reason to ensure changes are reasonable but not simply regressions.
+
+For those who verified the candidate release, they should verify that unit tests could pass in their local environments.
+
+### Verify Pulsar Python client
+
+Example: https://github.com/apache/pulsar-client-python/pull/164
+
+You need to modify:
+1. `build-support/dep-url.sh`, which specifies where to download the source code of the C++ client.
+2. `dependencies.yaml`, which specifies the version.
+
+Then you can open a PR (in your own fork), which will run the unit tests and build the Python wheels.
+
+### Verify Pulsar Node.js client
+
+Example: https://github.com/shibd/pulsar-client-node/pull/36
+
+### Breaking Changes
+
+If there are some tests failed and you think the change does not make sense, feel free left your concern in the VOTE email. For example, changing the error code from `ConnectError` to `AuthenticationError` when client does not configure authentication correctly is might be acceptable.
+
+## (Optional) Verify the pre-built binaries
+
 Generally, the release candidate for version X.Y.Z has the following artifacts:
 
 ```
@@ -16,11 +91,7 @@ macos-arm64.zip                        -- The macOS artifacts for arm64 architec
 macos-x86_64.zip                       -- The macOS artifacts for x86_64 architecture (since 3.4.1)
 ```
 
-## How to build from source
-
-See https://github.com/apache/pulsar-client-cpp#compilation
-
-## How to use the pre-built binaries
+You can verify the pre-built binaries on your own OS.
 
 For Windows and Linux users, there is a 3rd-party project that can help verify it: https://github.com/BewareMyPower/pulsar-client-cpp-demo
 
@@ -73,7 +144,7 @@ Go to **System Settings** - **Privacy & Security** - **Security**, click the **A
 
 Then you can run the binary `./a.out`.
 
-## Run unit tests
+## (Optional) Run unit tests
 
 See https://github.com/apache/pulsar-client-cpp#tests
 
@@ -92,7 +163,7 @@ export https_proxy=
 ./run-unit-tests.sh
 ```
 
-## Code example
+## (Optional) Code example
 
 There are some code examples in https://github.com/apache/pulsar-client-cpp/tree/main/examples but they all include an internal header [LogUtils.h](https://github.com/apache/pulsar-client-cpp/blob/main/lib/LogUtils.h). You can either copy that header into your project directory or remove the related code. e.g. [SampleConsumer.cc](https://github.com/apache/pulsar-client-cpp/blob/main/examples/SampleConsumer.cc) can be modified to:
 
@@ -127,31 +198,3 @@ int main() {
 ```
 
 You can also test your own code example.
-
-## Verify the 3rd party projects that depend on Pulsar C++ client
-
-You need to modify the `CPP_CLIENT_BASE_URL` and `CPP_CLIENT_VERSION` in `pulsar-client-cpp.txt`.
-
-The release manager should be responsible to open PRs in https://github.com/apache/pulsar-client-python and https://github.com/apache/pulsar-client-node to verify the tests will still pass in CI after upgrading the depended C++ client to the candidate release.
-
-If some tests failed, please clarify the reason to ensure changes are reasonable but not simply regressions.
-
-For those who verified the candidate release, they should verify that unit tests could pass in their local environments.
-
-### Verify Pulsar Python client
-
-Example: https://github.com/apache/pulsar-client-python/pull/164
-
-You need to modify:
-1. `build-support/dep-url.sh`, which specifies where to download the source code of the C++ client.
-2. `dependencies.yaml`, which specifies the version.
-
-Then you can open a PR (in your own fork), which will run the unit tests and build the Python wheels.
-
-### Verify Pulsar Node.js client
-
-Example: https://github.com/shibd/pulsar-client-node/pull/36
-
-### Breaking Changes
-
-If there are some tests failed and you think the change does not make sense, feel free left your concern in the VOTE email. For example, changing the error code from `ConnectError` to `AuthenticationError` when client does not configure authentication correctly is might be acceptable.
