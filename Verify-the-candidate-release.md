@@ -18,10 +18,15 @@ curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz
 curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz.asc
 curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz.sha512
 
-set -x
 gpg --verify apache-pulsar-client-cpp-$VERSION.tar.gz.asc
-shasum -a 512 apache-pulsar-client-cpp-$VERSION.tar.gz | awk '{print $1}'
-cat ./apache-pulsar-client-cpp-$VERSION.tar.gz.sha512
+EXPECTED_SHA512=$(shasum -a 512 apache-pulsar-client-cpp-$VERSION.tar.gz | awk '{print $1}')
+ACTUAL_SHA512=$(cat ./apache-pulsar-client-cpp-$VERSION.tar.gz.sha512 | awk '{print $1}')
+if [[ $ACTUAL_SHA512 == $EXPECTED_SHA512 ]]; then
+    echo "Sha512 is correct"
+else
+    echo "sha512 is $ACTUAL_SHA512, expected: $EXPECTED_SHA512"
+    exit 1
+fi
 ```
 
 ## Built from source
