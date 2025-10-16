@@ -138,7 +138,8 @@ svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Client C++ release 3.X.0'
 ```
 
-After that, open PRs in pulsar-client-python and pulsar-client-node to make sure the candidate does not bring any regression, see https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release-in-your-local-env#verify-the-3rd-party-projects-that-depend-on-pulsar-c-client
+After that, open PRs in pulsar-client-python and pulsar-client-node to make sure the candidate does not bring any regression, see 
+https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release#verify-the-3rd-party-projects-that-depend-on-pulsar-c-client
 
 ## Run the vote
 
