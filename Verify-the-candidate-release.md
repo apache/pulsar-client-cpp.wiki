@@ -10,8 +10,8 @@ set -e
 cd `dirname $0`
 
 # TODO: modify the following two variables
-VERSION=3.7.1
-RC_SUFFIX="-candidate-2"
+VERSION=4.0.0
+RC_SUFFIX="-candidate-1"
 BASE_URL=https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-$VERSION$RC_SUFFIX
 
 curl -O -L $BASE_URL/apache-pulsar-client-cpp-$VERSION.tar.gz
@@ -129,14 +129,14 @@ Given a [code example](https://github.com/apache/pulsar-client-cpp/wiki/Verify-t
 1. Link to the static library:
 
 ```bash
-clang++ main.cc ./lib/libpulsarwithdeps.a -std=c++11 -I./include
+clang++ main.cc ./lib/libpulsarwithdeps.a -std=c++17 -I./include
 ./a.out
 ```
 
 2. Link to the dynamic library:
 
 ```bash
-clang++ main.cc -std=c++11 -I./include -L./lib -Wl,-rpath ./lib -lpulsar
+clang++ main.cc -std=c++17 -I./include -L./lib -Wl,-rpath ./lib -lpulsar
 ```
 
 Note: when you link to the dynamic library, the macOS might tell you the `libpulsar.dylib` is a malicious software. 
