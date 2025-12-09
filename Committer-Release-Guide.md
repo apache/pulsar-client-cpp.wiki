@@ -28,7 +28,7 @@ This page contains instructions for Pulsar committers on how to perform a releas
 
 Open a discussion in dev@apache.org to notify others that you volunteer to be the release manager of a specific release. If there are no disagreements, you can start the release process.
 
-For major releases, you should create a new branch named `branch-3.X` once all PRs with the 3.X.0 milestone are merged. If some PRs with the 3.X.0 milestone are still working in progress and might take much time to complete, you can move them to the next milestone if they are not important. In this case, you'd better notify the author in the PR.
+For major releases, you should create a new branch named `branch-4.X` once all PRs with the 4.X.0 milestone are merged. If some PRs with the 4.X.0 milestone are still working in progress and might take much time to complete, you can move them to the next milestone if they are not important. In this case, you'd better notify the author in the PR.
 
 For minor releases, if there are no disagreements, you should cherry-pick all merged PRs with the `release/X.Y.Z` labels into `branch-X.Y`. After these PRs are cherry-picked, you should add the `cherry-picked/branch-X.Y` labels.
 
@@ -42,21 +42,21 @@ If you haven't already done it, [create and publish the GPG key](https://pulsar.
 
 ## Create the release branch
 
-We are going to create a branch from `main` to `branch-3.X` where the tag will be generated and where new fixes will be applied as part of the maintenance for the release.
+We are going to create a branch from `main` to `branch-4.X` where the tag will be generated and where new fixes will be applied as part of the maintenance for the release.
 
-The branch needs only to be created when creating major releases, and not for minor releases like `3.3.1`. For minor releases, go to the next step.
+The branch needs only to be created when creating major releases, and not for minor releases like `4.0.1`. For minor releases, go to the next step.
 
-For example, when you create the `v3.3.0` release, the branch `branch-3.3` will be created; but for `v3.3.1`, we
-keep using the old `branch-3.3`.
+For example, when you create the `v4.0.0` release, the branch `branch-4.0` will be created; but for `v4.0.1`, we
+keep using the old `branch-4.0`.
 
-In these instructions, I'm referring to a fictitious release `3.X.0`. Change the release version in the examples accordingly with the real version.
+In these instructions, I'm referring to a fictitious release `4.X.0`. Change the release version in the examples accordingly with the real version.
 
 It will also be assumed to have a Git remote repository named `apache` for the official repo `git@github.com:apache/pulsar-client-cpp.git`.
 
 
 ```shell
 cd pulsar-client-cpp
-git checkout -b branch-3.X apache/main
+git checkout -b branch-4.X apache/main
 ```
 
 ## Update project version and tag
@@ -70,21 +70,21 @@ be the final one.
 
 # Bump to the release version
 
-Edit `version.txt` to contain the new release version `3.x.0`.
+Edit `version.txt` to contain the new release version `4.x.0`.
 
 ```shell
 # Commit the change
-git commit -m 'Release 3.X.0' -a
+git commit -m 'Release 4.X.0' -a
 
 # Create a "candidate" tag
 # If you don't sign your commits already, use the following
 export GPG_TTY=$(tty)
-git tag -u $USER@apache.org v3.X.0-candidate-1 -m 'Release v3.X.0-candidate-1'
+git tag -u $USER@apache.org v4.X.0-candidate-1 -m 'Release v4.X.0-candidate-1'
 # If you already sign your commits using your apache.org email, use the following
-git tag -s v3.X.0-candidate-1 -m 'Release v3.X.0-candidate-1'
+git tag -s v4.X.0-candidate-1 -m 'Release v4.X.0-candidate-1'
 
 # Verify that you signed your tag before pushing it:
-git tag -v v3.X.0-candidate-1
+git tag -v v4.X.0-candidate-1
 ```
 
 ## Build and inspect the artifacts
@@ -94,17 +94,17 @@ Follow the README to build the library locally.
 ### Push both the branch and the tag to Github repo
 
 ```shell
-git push origin branch-3.X
-git push origin v3.X.0-candidate-1
+git push origin branch-4.X
+git push origin v4.X.0-candidate-1
 ```
 
-For minor releases, the tag is like `3.3.1`.
+For minor releases, the tag is like `4.0.1`.
 
 
 
 ## Sign and stage the artifacts
 
-When the build is pushed to the Apache repo, a Github action job will run and build all the binary artifacts. 
+When the build is pushed to the Apache repo, a Github action job will run and build all the binary artifacts.
 
 The build will be available at `https://github.com/apache/pulsar-client-cpp/actions`
 
@@ -127,18 +127,18 @@ cd pulsar-dist-dev
 
 # '-candidate-1' needs to be incremented in case of multiple iterations in getting
 #    to the final release)
-svn mkdir pulsar-client-cpp-3.X.0-candidate-1
+svn mkdir pulsar-client-cpp-4.X.0-candidate-1
 
-cd pulsar-3.X.0-candidate-1
+cd pulsar-4.X.0-candidate-1
 # Generate token from here: https://github.com/settings/tokens
-export GITHUB_TOKEN=${Your GitHub token} 
+export GITHUB_TOKEN=${Your GitHub token}
 $PULSAR_PATH/build-support/stage-release.sh . $WORKFLOW_ID
 
 svn add *
-svn ci -m 'Staging artifacts and signature for Pulsar Client C++ release 3.X.0'
+svn ci -m 'Staging artifacts and signature for Pulsar Client C++ release 4.X.0'
 ```
 
-After that, open PRs in pulsar-client-python and pulsar-client-node to make sure the candidate does not bring any regression, see 
+After that, open PRs in pulsar-client-python and pulsar-client-node to make sure the candidate does not bring any regression, see
 https://github.com/apache/pulsar-client-cpp/wiki/Verify-the-candidate-release#verify-the-3rd-party-projects-that-depend-on-pulsar-c-client
 
 ## Run the vote
@@ -147,9 +147,9 @@ Send an email to the Pulsar Dev mailing list:
 
 ```
 To: dev@pulsar.apache.org
-Subject: [VOTE] Pulsar Client C++ Release 3.X.0 Candidate 1
+Subject: [VOTE] Pulsar Client C++ Release 4.X.0 Candidate 1
 
-This is the first release candidate for Apache Pulsar Client C++, version 3.X.0.
+This is the first release candidate for Apache Pulsar Client C++, version 4.X.0.
 
 It fixes the following issues:
 https://github.com/apache/pulsar-client-cpp/milestone/8?closed=1
@@ -161,14 +161,14 @@ Note that we are voting upon the source (tag), binaries are provided for
 convenience.
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-3.X.0-candidate-1/
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-4.X.0-candidate-1/
 
 SHA-512 checksums:
-f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-client-cpp-3.x.0.tar.gz
+f7cc55137281d5257e3c8127e1bc7016408834b1  apache-pulsar-client-cpp-4.x.0.tar.gz
 
 The tag to be voted upon:
-v3.X.0-candidate-1 (21f4a4cffefaa9391b79d79a7849da9c539af834)
-https://github.com/apache/pulsar-client-cpp/releases/tag/v3.X.0-candidate-1
+v4.X.0-candidate-1 (21f4a4cffefaa9391b79d79a7849da9c539af834)
+https://github.com/apache/pulsar-client-cpp/releases/tag/v4.X.0-candidate-1
 
 Pulsar's KEYS file containing PGP keys you use to sign the release:
 https://downloads.apache.org/pulsar/KEYS
@@ -197,7 +197,7 @@ git checkout main
 
 # Edit version.txt and commit
 
-git commit -m 'Bumped version to 3.Y.0-pre' -a
+git commit -m 'Bumped version to 4.Y.0-pre' -a
 ```
 
 Since this needs to be merged into `main`, you need to follow the regular process
@@ -208,15 +208,15 @@ and create a Pull Request on GitHub.
 Create the final git tag:
 
 ```shell
-git tag -u $USER@apache.org v3.X.0 -m 'Release v3.X.0'
-git push apache v3.X.0
+git tag -u $USER@apache.org v4.X.0 -m 'Release v4.X.0'
+git push apache v4.X.0
 ```
 
 Promote the artifacts on the release location(repo https://dist.apache.org/repos/dist/release limited to PMC, You may need a PMC member's help if you are not one):
 ```shell
-svn move -m "Release Apache Pulsar Client C++ 3.X.Y" \
-    https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-3.X.0-candidate-1 \
-    https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-cpp-3.X.0
+svn move -m "Release Apache Pulsar Client C++ 4.X.Y" \
+    https://dist.apache.org/repos/dist/dev/pulsar/pulsar-client-cpp/pulsar-client-cpp-4.X.0-candidate-1 \
+    https://dist.apache.org/repos/dist/release/pulsar/pulsar-client-cpp-4.X.0
 ```
 
 ## Publish Homebrew libpulsar package
@@ -236,7 +236,7 @@ cd pulsar-site
 git checkout -b gen-cpp-apidoc
 cd tools/pytools
 poetry install
-poetry run bin/cpp-apidoc-generator.py 3.X.Y 
+poetry run bin/cpp-apidoc-generator.py 4.X.Y
 ```
 
 Read [pytool's README](https://github.com/apache/pulsar-site/blob/main/tools/pytools/README.md) for more information.
@@ -254,7 +254,7 @@ You can click the **Generate release notes** button to generate the release note
 For minor releases, you can run the following command to generate the content of the "What's Changed" section:
 
 ```bash
-gh pr list -L 200 --search "is:pr is:closed label:release/3.X.Y" \
+gh pr list -L 200 --search "is:pr is:closed label:release/4.X.Y" \
  --json title,url,author \
  | jq '.[] | "* \(.title) by @\(.author.login) in \(.url)"' \
  | sed 's/^"\(.*\)"$/\1/'
@@ -262,7 +262,7 @@ gh pr list -L 200 --search "is:pr is:closed label:release/3.X.Y" \
 
 > **Note**:
 >
-> Use the `release/3.X.Y` label instead of `milestone:3.X.Y` for minor releases
+> Use the `release/4.X.Y` label instead of `milestone:4.X.Y` for minor releases
 
 You should also submit the release notes via a PR to the [pulsar-site](https://github.com/apache/pulsar-site) repo. For example, https://github.com/apache/pulsar-site/pull/419
 
@@ -275,9 +275,9 @@ Send an email to these lines:
 
 ```
 To: dev@pulsar.apache.org, users@pulsar.apache.org, announce@apache.org
-Subject: [ANNOUNCE] Apache Pulsar Client C++ 3.X.0 released
+Subject: [ANNOUNCE] Apache Pulsar Client C++ 4.X.0 released
 
-The Apache Pulsar team is proud to announce Apache Pulsar Client C++ version 3.X.0.
+The Apache Pulsar team is proud to announce Apache Pulsar Client C++ version 4.X.0.
 
 Pulsar is a highly scalable, low latency messaging platform running on
 commodity hardware. It provides simple pub-sub semantics over topics,
@@ -291,7 +291,7 @@ Release Notes are at:
 https://pulsar.apache.org/release-notes/client-cpp
 
 API documents are at:
-https://pulsar.apache.org/api/cpp/3.X.x/index.html
+https://pulsar.apache.org/api/cpp/4.X.x/index.html
 
 We would like to thank the contributors that made the release possible.
 
